@@ -11,9 +11,9 @@
   `gpt-6.2-astra`/high, review small work with `gpt-6.2-sol`/high only, and
   add a separate `gpt-6.2-astra`/high reviewer for large work. Use
   `gpt-6.2-sol`/medium for authorized implementation and verification after
-  readiness. In Claude Code, use the pinned Opus 5.5/high planner, Sonnet 5.5/high
+  readiness. In Claude Code, use the pinned Opus 5.5/xhigh planner, Fable 5.2/high
   primary reviewer, separate Opus 5.5/high reviewer for large work and pinned
-  Opus 5.5/medium implementer when ready and authorized. Follow dawg-plan's
+  Opus 5.5/xhigh implementer when ready and authorized. Follow dawg-plan's
   coordinator-scheduled sibling handoffs, host detection, model/effort evidence
   and escalation rules. Unknown host and missing required execution block
   readiness. Revoke readiness on host changes and use the new profile.

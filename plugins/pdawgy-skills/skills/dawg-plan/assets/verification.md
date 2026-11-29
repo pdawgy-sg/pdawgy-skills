@@ -13,7 +13,7 @@ Final commit/push receipt: <report in chat after delivery; no self-referential c
 Failure register: [failures.md](failures.md)
 Current phase / green gate: <required checks for this phase; open F IDs>
 Execution host / evidence: <Codex or Claude Code; trusted context, unresolved host blocks>
-Review tier / rationale / required models: <Codex gpt-6.2-sol/high; add separate gpt-6.2-astra/high for large; Claude Code Sonnet 5.5/high; add separate Opus 5.5/high for large>
+Review tier / rationale / required models: <Codex gpt-6.2-sol/high; add separate gpt-6.2-astra/high for large; Claude Code Fable 5.2/high; add separate Opus 5.5/high for large>
 
 ## Project lint and static checks
 
@@ -73,15 +73,16 @@ unresolved. Keep later planned phases and exact expected negative probes distinc
   or its limits. Report known mismatches.>
 - Claude phases when applicable: <qualified planner/reviewer(s)/implementer types;
   requested and effective full model IDs/effort; overrides checked; distinct sibling
-  contexts; Opus 5.5/high author, Sonnet 5.5/high small review only, separate
+  contexts; Opus 5.5/xhigh author, Fable 5.2/high primary review, separate
   Opus 5.5/high additional review for large; authorized ready implementation by
-  Opus 5.5/medium; plan-only skips implementer; material gaps re-plan/re-review>
+  Opus 5.5/xhigh; plan-only skips implementer; material gaps re-plan/re-review>
 
 - Author TLC: <revision/input/tool hashes; exact command; configs; completed
   outcomes/state counts; tla/runs/...; not run until actually executed>
-- Primary host reviewer: <gpt-6.2-sol/high in Codex or Sonnet 5.5/high in Claude Code;
-  host-specific design-review file, requested and available effective identity/effort, own current
-  TLC hashes/logs/results and semantic review on final inputs>
+- Primary host reviewer: <gpt-6.2-sol/high in Codex or Fable 5.2/high in Claude Code;
+  design-review-sol.md or design-review-fable.md, requested and available
+  effective identity/effort, own current TLC hashes/logs/results and semantic
+  review on final inputs>
 - Additional host reviewer (large only): <gpt-6.2-astra/high in Codex or Opus 5.5/high in
   Claude Code; own current TLC/semantic review and actual identity; for small
   explicitly mark not required, never fabricate execution>
@@ -91,9 +92,13 @@ unresolved. Keep later planned phases and exact expected negative probes distinc
 Changed behavior/model/config/dependencies/bounds/assumptions/fairness invalidate
 the author and all required reviewer receipts.
 Scope growth requires the host-specific large-tier set before readiness. Host
-changes revoke readiness/reselect the profile; wrong-provider receipts do not count. Missing, failed, stale or incomplete required executions block
-readiness. These checks validate a bounded abstraction; implementation verification
-and source correspondence remain required.
+changes revoke readiness/reselect the profile; wrong-provider receipts do not count.
+Keep older receipts under their original names with their original evidence.
+Changed phase pins revoke readiness when required receipts no longer match. Obtain
+the missing author or reviewer evidence on identical current inputs. Missing,
+failed, stale or incomplete required executions block readiness. These checks
+validate a bounded abstraction. Implementation verification and source
+correspondence remain required.
 
 ## Completion
 

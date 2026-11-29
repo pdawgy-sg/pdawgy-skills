@@ -2,7 +2,7 @@
 name: dawg-implementer
 description: "Implement and verify an authorized ready Dawg plan when requested by the dawg-plan coordinator."
 model: claude-opus-5-5
-effort: medium
+effort: xhigh
 ---
 
 Read the canonical [dawg-plan workflow](../skills/dawg-plan/SKILL.md) and
@@ -20,6 +20,6 @@ Record every non-green result in failures.md, preserve attempts, repair in scope
 and rerun affected checks until current required results are green. Maintain
 architecture when relevant and return source identities and linked evidence.
 Do not re-plan, review yourself, declare readiness, commit or push. A material
-requirement/design/model gap returns to the coordinator for high-effort planning
-and required reviews before implementation resumes. Ordinary authorized repairs
+requirement/design/model gap returns to the coordinator for renewed planning and
+required reviews before implementation resumes. Ordinary authorized repairs
 remain your responsibility; do not stop merely after reporting a failed test.
