@@ -46,7 +46,7 @@ below. For Claude Code, also install the separate native plugin using the next
 section and enable **Use my Claude Code setup** so OpenBot can load that user
 configuration. Verify the session exposes the applicable native agent types
 before starting a phase. They are `pdawgy-skills:dawg-planner`,
-`pdawgy-skills:dawg-review-sonnet`, `pdawgy-skills:dawg-review-opus`, and
+`pdawgy-skills:dawg-review-fable`, `pdawgy-skills:dawg-review-opus`, and
 `pdawgy-skills:dawg-implementer`. The pack provides skill files. If the session
 lacks a required agent type, pinned model or effort, or tool, the workflow
 reports the missing capability and stops that phase.
@@ -55,6 +55,11 @@ For public distribution, submit the generated ZIP to the OpenBot Skills
 Marketplace for review. Marketplace listings expose an approved version.
 
 ## Install in Claude Code
+
+Use Claude Code v2.1.321 or later for the Fable 5.2 reviewer in `dawg-plan`
+and `dawg-init`. Running these workflows also requires access to the pinned
+models and effort levels on your account and provider. See the
+[Claude Code model configuration guide](https://code.claude.com/docs/en/model-config#work-with-fable).
 
 Use these commands to install the version published on `main`.
 
@@ -70,7 +75,8 @@ of the desired branch also works, using the commands below.
 The explicit ref avoids relying on the repository's default branch. Choose one
 source for this marketplace name. Confirm installation with `claude plugin list`
 and inspect the five skills and four phase agents with
-`claude plugin details pdawgy-skills`. Start a new session to use them.
+`claude plugin details pdawgy-skills`. These commands verify plugin discovery.
+Start a new session to use the skills and phase agents.
 
 To try an unpublished change from a checkout, run these from the repository root
 instead of adding the GitHub source:
@@ -101,7 +107,7 @@ explains `#main` or another branch/tag.
 | Host | Planning and author TLC | Small review | Large review | Authorized implementation and verification |
 | --- | --- | --- | --- | --- |
 | Codex | GPT-6.2 Astra / high | GPT-6.2 Sol / high only | GPT-6.2 Sol + separate GPT-6.2 Astra, both high | GPT-6.2 Sol / medium |
-| Claude Code | Opus 5.5 / high | Sonnet 5.5 / high only | Sonnet 5.5 + separate Opus 5.5, both high | Opus 5.5 / medium |
+| Claude Code | Opus 5.5 / xhigh | Fable 5.2 / high only | Fable 5.2 + separate Opus 5.5, both high | Opus 5.5 / xhigh |
 
 The coordinator launches distinct sibling workers in the same mapped task
 worktree, handles user clarifications and readiness, and audits Git delivery.
@@ -210,7 +216,7 @@ pdawgy-skills/
         │   └── plugin.json
         ├── agents/
         │   ├── dawg-planner.md
-        │   ├── dawg-review-sonnet.md
+        │   ├── dawg-review-fable.md
         │   ├── dawg-review-opus.md
         │   └── dawg-implementer.md
         └── skills/

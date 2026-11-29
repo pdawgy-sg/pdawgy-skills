@@ -1,6 +1,6 @@
 ---
 name: dawg-plan
-description: Plan features, fixes and refactors in Git worktrees with TLA+ checks, state diagrams and host-aware independent review (Sol/Astra in Codex, Sonnet/Opus in Claude Code; one reviewer for small work, two for large work). Discover existing project lint and, during authorized implementation, repair and reverify required checks before Conventional Commit and push. Use when planning a feature, fix or refactor or explicitly asked to use dawg-plan.
+description: Plan features, fixes and refactors in Git worktrees with TLA+ checks, state diagrams and host-aware independent review (Sol/Astra in Codex, Fable/Opus in Claude Code; one reviewer for small work, two for large work). Discover existing project lint and, during authorized implementation, repair and reverify required checks before Conventional Commit and push. Use when planning a feature, fix or refactor or explicitly asked to use dawg-plan.
 ---
 
 # Dawg Plan
@@ -42,17 +42,17 @@ including when two roles use the same model.
 
 | Phase | Claude Code qualified agent type | Model | Effort |
 | --- | --- | --- | --- |
-| Planning and author TLC | `pdawgy-skills:dawg-planner` | `claude-opus-5-5` | high |
-| Primary independent review | `pdawgy-skills:dawg-review-sonnet` | `claude-sonnet-5-5` | high |
+| Planning and author TLC | `pdawgy-skills:dawg-planner` | `claude-opus-5-5` | xhigh |
+| Primary independent review | `pdawgy-skills:dawg-review-fable` | `claude-fable-5-2` | high |
 | Additional review, large only | `pdawgy-skills:dawg-review-opus` | `claude-opus-5-5` | high |
-| Authorized implementation and verification | `pdawgy-skills:dawg-implementer` | `claude-opus-5-5` | medium |
+| Authorized implementation and verification | `pdawgy-skills:dawg-implementer` | `claude-opus-5-5` | xhigh |
 
 In Claude Code, select these exact native `Agent` types as non-fork siblings.
 Omit per-invocation `model` and `effort` overrides so their definition pins apply.
 A per-call family alias can replace a full-version pin. Verify requested and
 effective model/effort using host metadata (including `/tasks` when available)
 and applicable overrides. Record provider-specific equivalent IDs only with
-evidence they resolve to the same 5.5 model. See the
+evidence they resolve to the exact pinned model version for that role. See the
 [subagent model/effort rules](https://code.claude.com/docs/en/sub-agents).
 
 For each handoff, supply the complete user requirements, confirmed decisions,
@@ -217,7 +217,7 @@ rationale and required model/effort set in `PLAN.md`.
 | Active host | Small work | Large work |
 | --- | --- | --- |
 | Codex | `gpt-6.2-sol` / high only | `gpt-6.2-sol` + independent `gpt-6.2-astra`, both high |
-| Claude Code | Sonnet 5.5 / high only | Sonnet 5.5 + independent Opus 5.5, both high |
+| Claude Code | Fable 5.2 / high only | Fable 5.2 + independent Opus 5.5, both high |
 
 Use only the host's primary reviewer for small work. Add its second reviewer for
 large work, concurrently when supported. An explicit user reviewer choice
@@ -245,12 +245,18 @@ another agent's log or a shared runner summary as independent execution/review.
 
 Wait for every required review. Save model/effort, reviewed revision and findings
 in host-specific records: Codex uses `verifications/design-review-sol.md` and,
-for large work, `design-review-astra.md`; Claude Code uses `design-review-sonnet.md`
+for large work, `design-review-astra.md`; Claude Code uses `design-review-fable.md`
 and, for large work, `design-review-opus.md`, all under `verifications/`. For small
 work mark the additional host reviewer not required, not missing/pending, and do
 not claim it ran. Record findings/dispositions in
 `PLAN.md`; resolve material findings and return missing product decisions to the
 user. Reuse required reviewers for reassessment after material design changes.
+
+When resuming under changed phase pins, preserve prior receipts under their
+original names and with their original model/effort evidence, including any
+`design-review-sonnet.md`. Revoke readiness if a required planner or reviewer
+receipt no longer matches its current pin. Obtain any missing author TLC or
+independent reviewer evidence on identical current inputs before readiness.
 
 Material requirement, behavior, model/dependency, config/property/bound/assumption
 or fairness changes invalidate the author's and every required reviewer's receipts:
@@ -271,14 +277,14 @@ drafting/investigation while a genuine required dependency remains blocked.
 Planning alone does not authorize implementation. If the user has already
 authorized implementation, proceed after the plan is ready without requesting
 redundant approval. Otherwise deliver the reviewed plan and checklist.
-The coordinator dispatches the host's medium-effort implementation worker with
+The coordinator dispatches the host's pinned implementation worker with
 the ready plan, mapped worktree, source scope, authorization and evidence paths.
 That worker implements, verifies and repairs within scope, then returns the
 current evidence and source changes for the coordinator to audit and deliver. A
 material design gap pauses implementation. The coordinator returns the gap to
-the high-effort planner, revokes readiness and obtains fresh author TLC and
-required independent TLC runs and semantic approvals before resuming implementation. Ordinary in-scope
-repairs stay with the implementer.
+the host's pinned planner, revokes readiness and obtains fresh author TLC and
+required independent TLC runs and semantic approvals before resuming
+implementation. Ordinary in-scope repairs stay with the implementer.
 
 Use `verifications/verification.md` as the execution ledger. Each verification
 has a stable ID (`V1`, `V2`, ...), linked tasks and acceptance criteria/transitions,

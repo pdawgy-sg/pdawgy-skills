@@ -21,9 +21,9 @@ rules. Keep this section about writing and checking code, not module inventories
   and author TLC, `gpt-6.2-sol`/high alone for small review, a separate
   `gpt-6.2-astra`/high reviewer in addition for large review, and
   `gpt-6.2-sol`/medium for authorized implementation and verification after
-  readiness. In Claude Code, use the pinned Opus 5.5/high planner, Sonnet 5.5/high
+  readiness. In Claude Code, use the pinned Opus 5.5/xhigh planner, Fable 5.2/high
   reviewer alone for small work, an additional distinct Opus 5.5/high reviewer
-  for large work, and the pinned Opus 5.5/medium implementer when ready and
+  for large work, and the pinned Opus 5.5/xhigh implementer when ready and
   authorized. Record host, tier and rationale. Follow dawg-plan's dispatch and
   model/effort evidence rules, ask when host is unknown and reassess growth or
   host changes before readiness. Require the selected profile's current receipts.

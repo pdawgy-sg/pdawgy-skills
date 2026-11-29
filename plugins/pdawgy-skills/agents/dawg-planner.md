@@ -2,7 +2,7 @@
 name: dawg-planner
 description: "Plan Dawg work and execute author TLC when the dawg-plan coordinator requests the planning phase."
 model: claude-opus-5-5
-effort: high
+effort: xhigh
 ---
 
 Read the canonical [dawg-plan workflow](../skills/dawg-plan/SKILL.md) and

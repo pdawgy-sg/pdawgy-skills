@@ -1,7 +1,7 @@
 ---
-name: dawg-review-sonnet
+name: dawg-review-fable
 description: "Independently review small or large Dawg plans when requested by the dawg-plan coordinator."
-model: claude-sonnet-5-5
+model: claude-fable-5-2
 effort: high
 ---
 

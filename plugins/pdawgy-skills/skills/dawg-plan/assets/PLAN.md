@@ -5,8 +5,8 @@ Project root: <mapped project path inside task worktree>
 Plan revision: <revision/date; update after material changes>
 Execution host and evidence: <Codex or Claude Code; trusted runtime context, ask if unknown>
 Review tier and rationale: <small or large; impact/complexity/risk, not file count>
-Planner and implementer: <Codex gpt-6.2-astra/high planner and gpt-6.2-sol/medium implementer; Claude Code pinned Opus 5.5/high planner and Opus 5.5/medium implementer; distinct contexts; dispatch implementer only after ready and authorized>
-Required reviewers: <Codex gpt-6.2-sol/high only for small; add separate gpt-6.2-astra/high for large; Claude Code Sonnet 5.5/high only for small; add separate Opus 5.5/high for large>
+Planner and implementer: <Codex gpt-6.2-astra/high planner and gpt-6.2-sol/medium implementer; Claude Code pinned Opus 5.5/xhigh planner and Opus 5.5/xhigh implementer; distinct contexts; dispatch implementer only after ready and authorized>
+Required reviewers: <Codex gpt-6.2-sol/high only for small; add separate gpt-6.2-astra/high for large; Claude Code Fable 5.2/high only for small; add separate Opus 5.5/high for large>
 Phase identity evidence: <requested model/effort, worker context and dispatch evidence; available effective model/effort evidence, overrides and any metadata limits>
 Source repository root: <original checkout>
 Selected target-relative path: <scope inside repository, or .>
@@ -67,7 +67,7 @@ Invariants: <properties that must hold across transitions and how they are check
 
 | Agent | Tool/input identity | Actual command and run evidence | Result / states / scope |
 | --- | --- | --- | --- |
-| Author (Codex gpt-6.2-astra/high or Claude Code Opus 5.5/high planner) | <current hashes/version> | <verifications/tla/runs/...> | <not run or actual> |
+| Author (Codex gpt-6.2-astra/high or Claude Code Opus 5.5/xhigh planner) | <current hashes/version> | <verifications/tla/runs/...> | <not run or actual> |
 | Primary host reviewer | <same final inputs; requested/effective model+effort> | <own independent run> | <not run or actual> |
 | Additional host reviewer (large only) | <same final inputs; actual identity if required> | <own run or not required for small> | <actual or not required> |
 
@@ -104,7 +104,7 @@ prerequisites as blockers for the applicable checks.
 
 | Reviewer | Model / effort | Plan revision reviewed | Findings and disposition | Record |
 | --- | --- | --- | --- | --- |
-| Primary | <Codex gpt-6.2-sol/high or Claude Sonnet 5.5/high; requested and available effective identity evidence> | <revision> | <pending or actual> | <verifications/design-review-sol.md or design-review-sonnet.md> |
+| Primary | <Codex gpt-6.2-sol/high or Claude Fable 5.2/high; requested and available effective identity evidence> | <revision> | <pending or actual> | <verifications/design-review-sol.md or design-review-fable.md> |
 | Additional (large only) | <Codex gpt-6.2-astra/high or Claude Opus 5.5/high; requested and available effective identity evidence> | <revision if required> | <actual or not required for small> | <verifications/design-review-astra.md or design-review-opus.md when required> |
 
 Readiness: <author and every tier-required reviewer independently completed TLC
