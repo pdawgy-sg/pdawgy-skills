@@ -30,10 +30,10 @@ the coordinator without recursively routing the workflow or spawning workers.
 
 | Phase | Codex model | Effort |
 | --- | --- | --- |
-| Planning and author TLC | `gpt-6.2-astra` | high |
+| Planning and author TLC | `gpt-6.3-astra` | high |
 | Primary independent review | `gpt-6.2-sol` | high |
-| Additional review, large only | `gpt-6.2-astra` | high |
-| Authorized implementation and verification | `gpt-6.2-sol` | medium |
+| Additional review, large only | `gpt-6.3-astra` | high |
+| Authorized implementation and verification | `gpt-6.3-astra` | medium |
 
 In Codex, the coordinator uses `collaboration.spawn_agent` for each worker with
 explicit `model`, `reasoning_effort` and `fork_turns: "none"`. Include the phase
@@ -216,7 +216,7 @@ rationale and required model/effort set in `PLAN.md`.
 
 | Active host | Small work | Large work |
 | --- | --- | --- |
-| Codex | `gpt-6.2-sol` / high only | `gpt-6.2-sol` + independent `gpt-6.2-astra`, both high |
+| Codex | `gpt-6.2-sol` / high only | `gpt-6.2-sol` + independent `gpt-6.3-astra`, both high |
 | Claude Code | Fable 5.2 / high only | Fable 5.2 + independent Opus 5.5, both high |
 
 Use only the host's primary reviewer for small work. Add its second reviewer for

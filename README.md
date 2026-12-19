@@ -106,7 +106,7 @@ explains `#main` or another branch/tag.
 
 | Host | Planning and author TLC | Small review | Large review | Authorized implementation and verification |
 | --- | --- | --- | --- | --- |
-| Codex | GPT-6.2 Astra / high | GPT-6.2 Sol / high only | GPT-6.2 Sol + separate GPT-6.2 Astra, both high | GPT-6.2 Sol / medium |
+| Codex | GPT-6.3 Astra / high | GPT-6.2 Sol / high only | GPT-6.2 Sol + separate GPT-6.3 Astra, both high | GPT-6.3 Astra / medium |
 | Claude Code | Opus 5.5 / xhigh | Fable 5.2 / high only | Fable 5.2 + separate Opus 5.5, both high | Opus 5.5 / xhigh |
 
 The coordinator launches distinct sibling workers in the same mapped task

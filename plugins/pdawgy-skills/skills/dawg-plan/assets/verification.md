@@ -13,7 +13,7 @@ Final commit/push receipt: <report in chat after delivery; no self-referential c
 Failure register: [failures.md](failures.md)
 Current phase / green gate: <required checks for this phase; open F IDs>
 Execution host / evidence: <Codex or Claude Code; trusted context, unresolved host blocks>
-Review tier / rationale / required models: <Codex gpt-6.2-sol/high; add separate gpt-6.2-astra/high for large; Claude Code Fable 5.2/high; add separate Opus 5.5/high for large>
+Review tier / rationale / required models: <Codex gpt-6.2-sol/high; add separate gpt-6.3-astra/high for large; Claude Code Fable 5.2/high; add separate Opus 5.5/high for large>
 
 ## Project lint and static checks
 
@@ -66,9 +66,9 @@ unresolved. Keep later planned phases and exact expected negative probes distinc
 
 ## Phase identity and review evidence
 
-- Codex phases when applicable: <gpt-6.2-astra/high planner and author,
-  gpt-6.2-sol/high independent reviewer, separate gpt-6.2-astra/high reviewer for
-  large work, gpt-6.2-sol/medium implementer if ready and authorized. Record each
+- Codex phases when applicable: <gpt-6.3-astra/high planner and author,
+  gpt-6.2-sol/high independent reviewer, separate gpt-6.3-astra/high reviewer for
+  large work, gpt-6.3-astra/medium implementer if ready and authorized. Record each
   context, explicit dispatch arguments and available trusted effective metadata
   or its limits. Report known mismatches.>
 - Claude phases when applicable: <qualified planner/reviewer(s)/implementer types;
@@ -83,7 +83,7 @@ unresolved. Keep later planned phases and exact expected negative probes distinc
   design-review-sol.md or design-review-fable.md, requested and available
   effective identity/effort, own current TLC hashes/logs/results and semantic
   review on final inputs>
-- Additional host reviewer (large only): <gpt-6.2-astra/high in Codex or Opus 5.5/high in
+- Additional host reviewer (large only): <gpt-6.3-astra/high in Codex or Opus 5.5/high in
   Claude Code; own current TLC/semantic review and actual identity; for small
   explicitly mark not required, never fabricate execution>
 - Formal limits/probes: <finite bounds, assumptions, fairness/deadlock choices,

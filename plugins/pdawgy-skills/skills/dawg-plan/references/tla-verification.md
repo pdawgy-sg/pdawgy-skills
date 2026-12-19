@@ -91,9 +91,9 @@ log alone does not identify the checked model.
 ## Every required reviewer executes independently
 
 Use the [phase routing and identity rules](../SKILL.md#route-phases-through-the-active-host).
-The Codex `gpt-6.2-astra`/high or Claude Code Opus 5.5/xhigh planner executes
+The Codex `gpt-6.3-astra`/high or Claude Code Opus 5.5/xhigh planner executes
 author TLC. Codex review uses `gpt-6.2-sol`/high only for small work and adds a
-distinct `gpt-6.2-astra`/high reviewer for large work. Claude Code review uses
+distinct `gpt-6.3-astra`/high reviewer for large work. Claude Code review uses
 Fable 5.2/high only for small work and adds a distinct Opus 5.5/high reviewer
 for large work. The planner's author TLC and each review require separate
 contexts and receipts. Give every required reviewer the same final module and
