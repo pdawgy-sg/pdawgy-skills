@@ -44,15 +44,15 @@ checkout. Handle unborn baselines and unrelated work through dawg-plan's workflo
 Use dawg-plan's host phase routing for this same initialization task. The
 coordinator handles Git preflight, scoped worktree setup, clarifications, worker
 handoffs, readiness and audited delivery. In Codex, assign planning and author
-TLC to `gpt-6.2-astra`/high, independent review to `gpt-6.2-sol`/high only for
-small work and add a separate `gpt-6.2-astra`/high reviewer for large work.
+TLC to `gpt-6.3-astra`/high, independent review to `gpt-6.2-sol`/high only for
+small work and add a separate `gpt-6.3-astra`/high reviewer for large work.
 In Claude Code, use the pinned Opus 5.5/xhigh planner, Fable 5.2/high primary
 reviewer and separate Opus 5.5/high reviewer for large work. Record host, tier
 and rationale and apply dawg-plan's dispatch, identity and evidence rules.
 
 After current author and reviewer TLC and semantic approvals establish readiness,
 the authorized implementer makes and verifies guidance changes in the mapped
-project. This is `gpt-6.2-sol`/medium in Codex and the pinned Opus 5.5/xhigh
+project. This is `gpt-6.3-astra`/medium in Codex and the pinned Opus 5.5/xhigh
 worker in Claude Code. Reuse this plan and worker through the remaining sections.
 If a required phase or skill is unavailable, report the blocker and continue
 independent inspection. An initialization request authorizes the requested
@@ -91,11 +91,11 @@ Encode these Dawg coding standards in `AGENTS.md`:
   and keep tasks small with enough verification/evidence to prove they work. Require TLA+
   modeling and completed TLC runs by the author and all required reviewers on
   matching inputs. Use coordinator-scheduled siblings in the same worktree.
-  Codex uses `gpt-6.2-astra`/high for planning and author TLC, `gpt-6.2-sol`/high
-  for independent review and adds a separate `gpt-6.2-astra`/high review only for
+  Codex uses `gpt-6.3-astra`/high for planning and author TLC, `gpt-6.2-sol`/high
+  for independent review and adds a separate `gpt-6.3-astra`/high review only for
   large work. Claude Code uses the pinned Opus 5.5/xhigh planner, Fable 5.2/high
   primary reviewer and a separate Opus 5.5/high reviewer only for large work.
-  After readiness and authorization, Codex uses `gpt-6.2-sol`/medium to
+  After readiness and authorization, Codex uses `gpt-6.3-astra`/medium to
   implement and verify, and Claude Code uses its pinned Opus 5.5/xhigh implementer.
   Record host, tier and rationale and follow dawg-plan's dispatch, identity and
   escalation rules. Clarify unknown hosts and refresh readiness when scope or host

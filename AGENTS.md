@@ -8,9 +8,9 @@
   workflow for features, fixes and refactors. Resolve material uncertainty,
   show state diagrams, and break work into small parts with reproducible verification.
   Record active execution host and size/risk rationale. In Codex, plan with
-  `gpt-6.2-astra`/high, review small work with `gpt-6.2-sol`/high only, and
-  add a separate `gpt-6.2-astra`/high reviewer for large work. Use
-  `gpt-6.2-sol`/medium for authorized implementation and verification after
+  `gpt-6.3-astra`/high, review small work with `gpt-6.2-sol`/high only, and
+  add a separate `gpt-6.3-astra`/high reviewer for large work. Use
+  `gpt-6.3-astra`/medium for authorized implementation and verification after
   readiness. In Claude Code, use the pinned Opus 5.5/xhigh planner, Fable 5.2/high
   primary reviewer, separate Opus 5.5/high reviewer for large work and pinned
   Opus 5.5/xhigh implementer when ready and authorized. Follow dawg-plan's

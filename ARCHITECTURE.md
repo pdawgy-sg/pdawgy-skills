@@ -56,9 +56,9 @@ records results against the tested inputs.
 Every plan requires a concrete TLA+ model/configuration and author TLC run, followed
 by independent TLC execution and semantic review selected by host and size.
 The coordinator schedules distinct phase workers in one mapped task worktree.
-Codex dispatches a GPT-6.2 Astra/high planner, a GPT-6.2 Sol/high independent
-reviewer, an additional distinct GPT-6.2 Astra/high reviewer for large work,
-and an authorized GPT-6.2 Sol/medium implementer/verifier. Each dispatch uses
+Codex dispatches a GPT-6.3 Astra/high planner, a GPT-6.2 Sol/high independent
+reviewer, an additional distinct GPT-6.3 Astra/high reviewer for large work,
+and an authorized GPT-6.3 Astra/medium implementer/verifier. Each dispatch uses
 `collaboration.spawn_agent` with explicit model and reasoning effort and
 `fork_turns: "none"`. Claude Code dispatches its native pinned Opus 5.5/xhigh
 planner, Fable 5.2/high reviewer, an additional distinct Opus 5.5/high reviewer
@@ -169,14 +169,14 @@ flowchart TD
     Init --> Maintain
     Plan --> Coordinator[Coordinator sets up scoped task worktree]
     Coordinator --> Host[Select trusted execution host]
-    Host --> CodexPlanner[Codex GPT-6.2 Astra high planner and author TLC]
+    Host --> CodexPlanner[Codex GPT-6.3 Astra high planner and author TLC]
     Host --> ClaudePlanner[Claude Code Opus 5.5 xhigh planner and author TLC]
-    CodexPlanner --> CodexReviews[GPT-6.2 Sol high review plus separate Astra high if large]
+    CodexPlanner --> CodexReviews[GPT-6.2 Sol high review plus separate GPT-6.3 Astra high if large]
     ClaudePlanner --> ClaudeReviews[Fable 5.2 high review plus separate Opus 5.5 high if large]
     CodexReviews --> Ready[Coordinator audits readiness]
     ClaudeReviews --> Ready
     Ready --> Handoff[Reviewed plan for planning-only requests]
-    Ready --> CodexImplementer[Authorized GPT-6.2 Sol medium implementation and verification]
+    Ready --> CodexImplementer[Authorized GPT-6.3 Astra medium implementation and verification]
     Ready --> ClaudeImplementer[Authorized Opus 5.5 xhigh implementation and verification]
     CodexImplementer --> Delivery[Coordinator audits evidence and delivers]
     ClaudeImplementer --> Delivery

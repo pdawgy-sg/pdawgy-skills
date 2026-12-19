@@ -17,10 +17,10 @@ rules. Keep this section about writing and checking code, not module inventories
   keep work in small parts, and record enough verification/evidence for each part. Include
   a meaningful TLA+ model/config and completed author plus every required reviewer
   TLC check on identical final inputs. Use coordinator-scheduled phase workers
-  in the same mapped worktree. For Codex, use `gpt-6.2-astra`/high for planning
+  in the same mapped worktree. For Codex, use `gpt-6.3-astra`/high for planning
   and author TLC, `gpt-6.2-sol`/high alone for small review, a separate
-  `gpt-6.2-astra`/high reviewer in addition for large review, and
-  `gpt-6.2-sol`/medium for authorized implementation and verification after
+  `gpt-6.3-astra`/high reviewer in addition for large review, and
+  `gpt-6.3-astra`/medium for authorized implementation and verification after
   readiness. In Claude Code, use the pinned Opus 5.5/xhigh planner, Fable 5.2/high
   reviewer alone for small work, an additional distinct Opus 5.5/high reviewer
   for large work, and the pinned Opus 5.5/xhigh implementer when ready and
