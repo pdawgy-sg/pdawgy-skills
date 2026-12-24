@@ -6,6 +6,10 @@
 repository. State where to run them and any prerequisites. Do not invent missing
 commands or mark a command executed unless it was actually run.>
 
+<When useful, link the scoped verification guide or give one supported workflow
+here. Include setup and disposable data, where and how to run it, the normal
+result and any relevant error or recovery outcome, and how to restore state.>
+
 ## Repository conventions
 
 <Preserve and describe observed language/tool conventions and applicable scoped

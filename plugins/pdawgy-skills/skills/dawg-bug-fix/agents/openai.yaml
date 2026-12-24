@@ -1,4 +1,4 @@
 interface:
   display_name: "Dawg Bug Fix"
   short_description: "Fix bugs and check for recurrence with lint and tests"
-  default_prompt: "Use $dawg-bug-fix to diagnose this bug, fix its cause and verify which lint rules and tests catch it."
+  default_prompt: "Use $dawg-bug-fix to reproduce this bug, fix its cause, repeat the affected workflow and check which lint rules and tests catch it."

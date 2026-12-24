@@ -43,7 +43,12 @@ Keep boxes unchecked until their actual checks pass.
 ## V1 — <check name>
 
 - Covers: <task IDs, acceptance IDs, transition IDs/invariants>
-- Procedure: <exact command or reproducible UI/artifact inspection steps>
+- Setup: <project guide or entry point, mapped working directory, prerequisites and safe fixture>
+- Procedure: <exact command or reproducible workflow or artifact inspection steps>
+- Runtime cases, if applicable: <normal and relevant failure or recovery outcomes,
+  with separate expectations, observations, status and evidence per case>
+- For each performance claim: <metric, boundaries, target, baseline and changed
+  build IDs, matching conditions and method, raw samples and verdict>
 - Expected: <specific result or exit status and observed behavior>
 - Actual: <not run, or observed result including command exit status>
 - Evidence: <relative evidence filenames; label paths as planned until saved>

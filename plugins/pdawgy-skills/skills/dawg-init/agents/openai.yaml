@@ -1,4 +1,4 @@
 interface:
   display_name: "Dawg Init"
   short_description: "Prepare repository guidance for coding agents"
-  default_prompt: "Use $dawg-init to understand this repository and initialize shared coding guidance, architecture documentation, and .dawgy ignore rules."
+  default_prompt: "Use $dawg-init to set up shared coding guidance, project verification steps where available, architecture documentation and .dawgy ignore rules."

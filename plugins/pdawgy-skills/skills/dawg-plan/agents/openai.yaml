@@ -1,4 +1,4 @@
 interface:
   display_name: "Dawg Plan"
   short_description: "Plan with independent review and project lint checks"
-  default_prompt: "Use $dawg-plan to plan this change with independent review, identify applicable project lint, and verify it during authorized implementation."
+  default_prompt: "Use $dawg-plan to plan this change with independent review, project lint and the smallest applicable real workflow check."
