@@ -1,6 +1,6 @@
 ---
 name: dawg
-description: Find the Dawg skill for repository planning, project guidance, architecture maintenance, merge request drafts, or property motion video edits when you know the pack name and need to choose a workflow.
+description: Find the Dawg skill for repository planning, bug fixes, project guidance, architecture maintenance, merge request drafts, or property motion video edits when you know the pack name and need to choose a workflow.
 metadata:
   version: "@PACKAGE_VERSION@"
 ---
@@ -10,12 +10,13 @@ metadata:
 Choose the installed skill that matches the request:
 
 - `dawg-plan` for planning a feature, fix, or refactor.
+- `dawg-bug-fix` for fixing a reported bug and checking for recurrence with project lint and regression tests.
 - `dawg-init` for setting up coding-agent guidance in a repository.
 - `dawg-architecture-maintain` for synchronizing architecture documentation with implemented behavior.
 - `dawg-mr` for drafting a merge or pull request description from committed changes.
 - `dawg-video-property-motion-edit` for producing a property motion reel.
 
-Open the selected skill and follow its instructions. For planning and
+Open the selected skill and follow its instructions. For planning, bug fixes and
 initialization, resolve the active provider and the selected phases' pinned
 delegation, Git, Java, and TLC prerequisites. On Claude Code, verify that the
 session loads the separately installed native `pdawgy-skills` plugin and exposes

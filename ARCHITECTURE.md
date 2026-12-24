@@ -2,7 +2,7 @@
 
 ## Purpose and scope
 
-Pdawgy Skills distributes one tree of five skill workflows through separate native
+Pdawgy Skills distributes one tree of six skill workflows through separate native
 Codex and Claude Code catalogs and a buildable OpenBot pack. The native Claude
 Code plugin also supplies four phase-agent definitions.
 There is no application service, bundled MCP server, lifecycle hook, or declared
@@ -109,6 +109,15 @@ Unrelated staging, failed checks and delivery errors remain explicit blockers.
 Planning-only requests stop before implementation and delivery. Final delivery
 receipts are reported in chat to avoid self-referential tracked receipts.
 
+[dawg-bug-fix](plugins/pdawgy-skills/skills/dawg-bug-fix/SKILL.md) uses one
+new or matching dawg-plan fix plan in the mapped worktree. The planner traces
+the cause and selects applicable static rules and runtime regression tests
+independently. The implementer records the symptom and each selected check
+before patching. A reviewed limitation applies only to the specific infeasible
+before-fix probe. Verification requires current success for the symptom,
+selected checks and applicable project checks. Material diagnosis changes
+return to planning and review in the same plan.
+
 [dawg-init](plugins/pdawgy-skills/skills/dawg-init/SKILL.md) inspects an existing
 project or new directory and runs dawg-plan before guidance writes. It establishes
 coding instructions and compatible CLAUDE delegation, and delegates architecture
@@ -158,6 +167,8 @@ flowchart TD
     ClaudeManifest --> PackBuilder
     Skills --> PackBuilder
     PackBuilder --> OpenBot[OpenBot local library and per-agent install]
+    Skills --> Fix[dawg-bug-fix]
+    Fix --> Plan
     Skills --> Init[dawg-init]
     Skills --> Plan[dawg-plan]
     Skills --> Maintain[dawg-architecture-maintain]
@@ -195,22 +206,21 @@ with Python/PyYAML. Formal planning
 also needs external Java/TLC tooling. Those tools are used by the calling agents;
 neither their binaries nor a separate model-checking service are bundled here.
 
-Claude Code installation loads five skills and four phase agents through its
+Claude Code installation loads six skills and four phase agents through its
 native marketplace commands. GitHub installation pins `#main` explicitly.
 Local registration takes the checkout's absolute path and supports unpublished
 changes. Claude invokes skills as `/pdawgy-skills:<name>`;
 Codex uses `$<name>`. The shared instructions route to host-specific phase
 workers using each host’s native delegation. Model access depends on the host.
-Planning/init retain selected-model/effort and TLC requirements and report missing
-capabilities as blockers; installation is not evidence of a
-completed planning or coding workflow. Native validation and isolated CLI
+Planning, bug fixes and initialization require the selected models, effort
+levels and TLC. Missing capabilities block the affected phase. Native validation and isolated CLI
 registration/install/inventory checks verify packaging without invoking an LLM
 or changing the developer's real Claude settings.
 
 The OpenBot local library records revisions of the pack separately from the
-native package version. It installs the root and five children as sibling skill
+native package version. It installs the root and six children as sibling skill
 folders under `.agents/skills/` and `.claude/skills/` in the selected workspace.
-One entry in `.openbot/skills-lock.json` manages all six folders. Revising the
+One entry in `.openbot/skills-lock.json` manages all seven folders. Revising the
 library updates the calling agent's installed pack, and other agents select the
 new revision explicitly. The agent uses the actual Codex or Claude Code
 provider for delegation. Claude phase dispatch requires the four native types
