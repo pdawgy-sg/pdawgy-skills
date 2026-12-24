@@ -173,6 +173,11 @@ Define bounded tasks (`T1`, `T2`, ...) in dependency order. Each task specifies:
   procedure, or artifact inspection, with expected observable results.
 - Where to save evidence under `verifications/` and what proves completion.
 
+Look for scoped project verification guidance and existing end-to-end coverage.
+For runtime changes or performance claims, plan the smallest real workflow
+using [runtime verification](references/runtime-verification.md). When no runtime
+behavior is affected, explain why direct checks suffice.
+
 Prefer existing focused tests and tooling. Add regression tests when needed to
 demonstrate a fix or protect meaningful behavior. Use direct checks or a short
 manual flow for low-impact changes when sufficient. Avoid tests that mirror
@@ -294,7 +299,9 @@ the actual check passes. Planned evidence paths and a successful design review
 are not implementation evidence. Preserve failed results and rerun history.
 
 When executing authorized work, run the applicable lint and static commands from
-their recorded worktree directories, along with the other planned checks. Save
+their recorded worktree directories, along with the other planned checks.
+For planned [runtime cases](references/runtime-verification.md), exercise the
+actual path and compare each outcome with its expectation. Save
 relevant output, observed behavior, or screenshots under `verifications/`.
 Record the tested code revision (and uncommitted changes when present),
 environment, command/procedure, and exit status or observed result so another

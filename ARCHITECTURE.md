@@ -53,6 +53,14 @@ and static checks discovered from applicable guidance, tooling and CI. The
 planner records each command and its worktree working directory or explains
 why no checks apply. The authorized implementer runs applicable checks and
 records results against the tested inputs.
+
+The [runtime verification guide](plugins/pdawgy-skills/skills/dawg-plan/references/runtime-verification.md)
+connects scoped project instructions and end-to-end coverage to the same
+checklist. Runtime changes use a real UI, API or CLI path with normal and
+applicable failure or recovery outcomes. Each performance claim also needs
+comparable baseline and changed measurements against an agreed target.
+Changes without runtime impact can use direct inspection.
+
 Every plan requires a concrete TLA+ model/configuration and author TLC run, followed
 by independent TLC execution and semantic review selected by host and size.
 The coordinator schedules distinct phase workers in one mapped task worktree.
@@ -113,7 +121,8 @@ receipts are reported in chat to avoid self-referential tracked receipts.
 new or matching dawg-plan fix plan in the mapped worktree. The planner traces
 the cause and selects applicable static rules and runtime regression tests
 independently. The implementer records the symptom and each selected check
-before patching. A reviewed limitation applies only to the specific infeasible
+before patching and repeats the same runtime symptom flow after the fix.
+A reviewed limitation applies only to the specific infeasible
 before-fix probe. Verification requires current success for the symptom,
 selected checks and applicable project checks. Material diagnosis changes
 return to planning and review in the same plan.
@@ -122,13 +131,15 @@ return to planning and review in the same plan.
 project or new directory and runs dawg-plan before guidance writes. It establishes
 coding instructions and compatible CLAUDE delegation, and delegates architecture
 work to dawg-architecture-maintain. Its assets contain reusable starting points
-for the three documents. Cleanup is identified during inspection and applied
-only after approval of concrete changes. It adopts dawg-plan's mapped worktree
-project, preserves selected subdirectory scope, and delegates verified delivery
-back to that same workflow. A new directory requires Git initialization consent
-before its planning/guidance phase. After planning, initialization ensures the
-mapped project's `.dawgy/` is effectively ignored, creating/updating its scoped
-`.gitignore` only as needed. Existing rules and tracked artifacts are preserved;
+for the three documents. The coding guide links scoped verification instructions
+or describes a supported workflow where useful. Cleanup is identified during
+inspection and applied only after approval of concrete changes. It adopts
+dawg-plan's mapped worktree project, preserves selected subdirectory scope,
+and delegates verified delivery back to that same workflow. A new directory
+requires Git initialization consent before its planning/guidance phase.
+After planning, initialization ensures the mapped project's `.dawgy/` is
+effectively ignored, creating/updating its scoped `.gitignore` only as needed.
+Existing rules and tracked artifacts are preserved;
 conflicting inclusion rules need user input. Effective Git checks and byte-stable
 reruns verify this step. New ignored plans/evidence remain local during delivery.
 

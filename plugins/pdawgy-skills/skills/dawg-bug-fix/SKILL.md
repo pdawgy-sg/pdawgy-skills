@@ -18,6 +18,10 @@ Record the smallest reproducer, inputs, expected behavior and actual symptom
 or precise reproduction blocker. Trace the failing path to its cause with
 evidence. Identify the smallest correction and a nearby valid case to protect.
 
+For runtime symptoms, use the [real workflow](../dawg-plan/references/runtime-verification.md)
+as the reproducer. Repeat the same steps from equivalent fixture state after
+the fix. Keep both observations in the symptom entry.
+
 Alongside dawg-plan's required project checks, assess both options independently.
 
 - **Static pattern.** Identify the project lint or static rule that detects

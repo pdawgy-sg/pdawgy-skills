@@ -92,6 +92,13 @@ semantic review. Scope growth requires the large-tier set before readiness.
 Repeat for the smallest useful remaining tasks. Keep shared verification under
 one ID when it proves multiple tasks or transitions.
 
+## Verification scope
+
+<Identify project guidance and reusable coverage. Map the smallest real path
+and any relevant failure or recovery case to check IDs, or explain why direct
+inspection suffices. For each performance claim include the agreed target,
+metric, measurement boundaries and comparable baseline procedure.>
+
 ## Project lint and static checks
 
 Summarize the applicable repository instructions, tooling/configuration and CI

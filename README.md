@@ -141,19 +141,24 @@ committed changes without requiring the planning review cycle. See Claude Code's
   readiness; bounded model checks complement implementation tests. Features/fixes/refactors use a dedicated Git worktree
   and task branch; non-Git directories require initialization consent. Planning
   records applicable lint and static checks from project guidance, tooling and CI,
-  or explains why none apply. During authorized implementation, run those checks
-  in the task worktree and rerun failed and affected checks after repairs. The
-  coordinator checks current evidence before Conventional Commit and again before
-  pushing the task branch with remote confirmation. Planning-only requests do
-  not commit or push. Invoke it with `$dawg-plan`.
+  or explains why none apply. For runtime changes, reuse the shortest
+  [real workflow](plugins/pdawgy-skills/skills/dawg-plan/references/runtime-verification.md)
+  that demonstrates success and any relevant failure or recovery. Compare
+  baseline and changed measurements for each performance claim. Direct checks
+  can suffice for editorial changes. During authorized implementation, run
+  planned checks in the task worktree and rerun failed and affected checks
+  after repairs. The coordinator checks current evidence before Conventional
+  Commit and again before pushing the task branch with remote confirmation.
+  Planning-only requests do not commit or push. Invoke it with `$dawg-plan`.
 - **dawg-bug-fix** traces a reported bug to its cause in a new or matching
   `dawg-plan` fix plan. Use `$dawg-bug-fix` to check which project lint rules
   and regression tests catch it. Record the symptom and each check before
-  patching, verify the correction and report any gaps in coverage.
+  patching. Repeat the same symptom flow after the fix and report coverage gaps.
 - **dawg-init** — Inspect an existing repository or new directory, run
   `dawg-plan`, and create/update shared coding guidance. Keeps `AGENTS.md`
   focused on coding, creates missing `CLAUDE.md` delegation, and maintains
-  source-grounded `ARCHITECTURE.md`. Proposes concrete redundancy cleanup and
+  source-grounded `ARCHITECTURE.md`. Links existing project verification guidance
+  or adds a short recipe where useful. Proposes concrete redundancy cleanup and
   applies it only after approval. Ensures `.dawgy/` is effectively ignored while
   preserving existing rules and tracked artifacts. Invoke it with `$dawg-init`.
 - **dawg-architecture-maintain** — Synchronize `ARCHITECTURE.md` with implemented
@@ -231,6 +236,7 @@ pdawgy-skills/
             │   ├── references/git-workflow.md
             │   ├── references/tla-verification.md
             │   ├── references/recovery-loop.md
+            │   ├── references/runtime-verification.md
             │   └── assets/
             │       ├── PLAN.md
             │       ├── verification.md

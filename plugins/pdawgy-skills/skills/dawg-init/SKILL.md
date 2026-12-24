@@ -17,7 +17,8 @@ dawg-plan's Git prerequisite. Do not silently expand a subdirectory request to a
 monorepo. Read applicable ancestor and nested instructions before proposing edits.
 
 Inspect existing `AGENTS.md`, `CLAUDE.md`, `ARCHITECTURE.md`, README, manifests,
-scripts, CI, representative source, and relevant tests. Identify actual language,
+scripts, CI, representative source, and relevant tests. Look for scoped verification
+guides and end-to-end tests to reuse in the plan. Identify actual language,
 entry points, module boundaries, build/test commands, and established conventions.
 Inspect enough code to understand the project; do not infer its architecture
 from directory names alone. Preserve local work and nested instruction scope.
@@ -72,7 +73,11 @@ facts; remove template prompts and unsupported sections from finished documents.
   feature inventories, plans, and historical evidence in their own documents.
   Preserve valid existing requirements; ask about conflicts instead of silently
   choosing a winner. Keep nested instructions scoped rather than copying local
-  exceptions into a universal root rule.
+  exceptions into a universal root rule. Preserve and link useful project
+  verification guidance. Where a repeatable workflow lacks instructions,
+  adapt a short
+  [runtime check](../dawg-plan/references/runtime-verification.md) in the
+  project's own terms. Omit it when no supported path exists.
 - **CLAUDE.md:** When absent, create the small delegation file referring to the
   applicable `AGENTS.md`. When present, inspect and preserve its unique rules and
   workflow. Add a useful relative reference where compatible. Propose migration
