@@ -2,7 +2,7 @@
 
 A shared collection of skills for Codex, Claude Code, and OpenBot.
 
-One `pdawgy-skills` plugin contains the five canonical skills. The native Codex
+One `pdawgy-skills` plugin contains the six canonical skills. The native Codex
 and Claude Code catalogs point to it. OpenBot installs the same skills as one
 `dawg` pack.
 
@@ -32,15 +32,15 @@ Other agents update when you install the new revision on each of them. If
 OpenBot reports that it saved a revision but could not install it, fix the
 reported problem and retry `install_local_skill` for the saved ID and revision.
 
-Verify that OpenBot discovers `dawg` and the five names in the invocation table.
-The selected workspace has those six folders in both `.agents/skills/` and
+Verify that OpenBot discovers `dawg` and the six names in the invocation table.
+The selected workspace has those seven folders in both `.agents/skills/` and
 `.claude/skills/`, with one pack entry at the requested revision in
 `.openbot/skills-lock.json`. OpenBot assigns integer library revisions. The
 package version in `dawg/SKILL.md` and the ZIP filename comes from the aligned
 native plugin manifests.
 
 In OpenBot, invoke a child by its canonical name, for example `$dawg-plan`, or
-use `$dawg` to choose a workflow. Planning and initialization require Git,
+use `$dawg` to choose a workflow. Planning, bug fixes and initialization require Git,
 Java/TLC, and the active provider's pinned delegation and model access shown
 below. For Claude Code, also install the separate native plugin using the next
 section and enable **Use my Claude Code setup** so OpenBot can load that user
@@ -56,8 +56,8 @@ Marketplace for review. Marketplace listings expose an approved version.
 
 ## Install in Claude Code
 
-Use Claude Code v2.1.321 or later for the Fable 5.2 reviewer in `dawg-plan`
-and `dawg-init`. Running these workflows also requires access to the pinned
+Use Claude Code v2.1.321 or later for the Fable 5.2 reviewer in `dawg-plan`,
+`dawg-bug-fix` and `dawg-init`. These workflows also require access to the pinned
 models and effort levels on your account and provider. See the
 [Claude Code model configuration guide](https://code.claude.com/docs/en/model-config#work-with-fable).
 
@@ -74,7 +74,7 @@ of the desired branch also works, using the commands below.
 
 The explicit ref avoids relying on the repository's default branch. Choose one
 source for this marketplace name. Confirm installation with `claude plugin list`
-and inspect the five skills and four phase agents with
+and inspect the six skills and four phase agents with
 `claude plugin details pdawgy-skills`. These commands verify plugin discovery.
 Start a new session to use the skills and phase agents.
 
@@ -97,12 +97,13 @@ explains `#main` or another branch/tag.
 | Skill | Codex | Claude Code |
 | --- | --- | --- |
 | Planning | `$dawg-plan` | `/pdawgy-skills:dawg-plan` |
+| Bug fixes and regression prevention | `$dawg-bug-fix` | `/pdawgy-skills:dawg-bug-fix` |
 | Repository initialization | `$dawg-init` | `/pdawgy-skills:dawg-init` |
 | Architecture maintenance | `$dawg-architecture-maintain` | `/pdawgy-skills:dawg-architecture-maintain` |
 | MR description | `$dawg-mr` | `/pdawgy-skills:dawg-mr` |
 | Property motion video edit | `$dawg-video-property-motion-edit` | `/pdawgy-skills:dawg-video-property-motion-edit` |
 
-`dawg-plan` and `dawg-init` share one coordinator-led workflow with these defaults:
+`dawg-plan`, `dawg-bug-fix` and `dawg-init` share one coordinator-led workflow.
 
 | Host | Planning and author TLC | Small review | Large review | Authorized implementation and verification |
 | --- | --- | --- | --- | --- |
@@ -145,6 +146,10 @@ committed changes without requiring the planning review cycle. See Claude Code's
   coordinator checks current evidence before Conventional Commit and again before
   pushing the task branch with remote confirmation. Planning-only requests do
   not commit or push. Invoke it with `$dawg-plan`.
+- **dawg-bug-fix** traces a reported bug to its cause in a new or matching
+  `dawg-plan` fix plan. Use `$dawg-bug-fix` to check which project lint rules
+  and regression tests catch it. Record the symptom and each check before
+  patching, verify the correction and report any gaps in coverage.
 - **dawg-init** — Inspect an existing repository or new directory, run
   `dawg-plan`, and create/update shared coding guidance. Keeps `AGENTS.md`
   focused on coding, creates missing `CLAUDE.md` delegation, and maintains
@@ -230,6 +235,9 @@ pdawgy-skills/
             │       ├── PLAN.md
             │       ├── verification.md
             │       └── failures.md
+            ├── dawg-bug-fix/
+            │   ├── SKILL.md
+            │   └── agents/openai.yaml
             ├── dawg-init/
             │   ├── SKILL.md
             │   ├── agents/openai.yaml
