@@ -1,12 +1,27 @@
 ---
 name: dawg-architecture-maintain
-description: Create or synchronize ARCHITECTURE.md with implemented repository structure and flows. Use when documenting architecture drift or completing changes to components, interfaces, dependencies, data flow, or deployment.
+description: Sync ARCHITECTURE.md when checking architecture drift or after changes to components, interfaces, dependencies, data flows or deployment. Also use for explicit app maintenance requests involving local functional fuzzing, dead code removal, flaky test repair or related docs.
 ---
 
 # Dawg Architecture Maintain
 
 Keep `ARCHITECTURE.md` accurate as code evolves. Document what exists and why;
 leave coding instructions in `AGENTS.md`.
+
+## Choose the scope
+
+- By default, including calls from `dawg-init` and coding-task follow-ups,
+  inspect and synchronize only the scoped architecture document. Reuse the
+  caller's scope, plan and evidence. Do not launch the app, invoke init or
+  start a fresh plan for routine sync.
+- For an explicit request like “maintain this app”, follow
+  [app maintenance](references/app-maintenance.md) for bounded local fuzzing,
+  approved dead code removal and flaky test repair, then sync affected docs.
+  If the user names a subset, skip unrelated steps, including docs outside
+  that scope. The skill name alone does not authorize app work.
+- Honor read-only limits throughout. For “only check flaky tests”, observe
+  those tests and report findings without changing code, tests or docs, even
+  if the docs are stale. Resolve material target ambiguity before proceeding.
 
 ## Establish the current architecture
 
@@ -28,9 +43,10 @@ missing stack or empty directory is not permission to invent a product design.
 Record the verified baseline and open decisions; ask what is needed for further
 specificity.
 
-## Update the architecture document
+## Sync in-scope documentation
 
-Create `ARCHITECTURE.md` if absent. Keep only useful sections: current purpose,
+When architecture sync is in scope, create `ARCHITECTURE.md` if absent.
+Include useful details about current purpose,
 major components with source paths, boundaries/interfaces, significant control
 and data flows, dependencies/runtime context, constraints, and supported design
 decisions. Omit unsupported or irrelevant sections. Add a diagram only when it
@@ -44,18 +60,12 @@ code without inventing intent, and ask before declaring the old decision obsolet
 Keep unresolved intent visible. Keep plans and proposed architecture separate
 from implemented descriptions. Do not rewrite code to make it match the document.
 
-Routine synchronization is the authorized documentation task: it does not need
-a fresh dawg-plan cycle, background watcher, repository initialization, or new
-infrastructure. When called by `dawg-init` or an implementation task, reuse its
-scope, plan, and evidence directory; do not invoke init or recursively restart
-planning. If the user is requesting a new feature/refactor rather than a factual
-documentation sync, run the bundled [dawg-plan workflow](../dawg-plan/SKILL.md)
-for that change and keep the proposal out of implemented architecture until built.
-
-Edit only architecture documentation in scope. Moving/deleting other documents,
-removing purportedly redundant code, or consolidating away unique material needs
-a concrete proposal and user approval. A routine correction of stale architecture
-facts is part of the requested synchronization, not a new cleanup campaign.
+For full maintenance or explicit related docs work, check affected usage,
+setup, test and operations guides against final behavior. Correct only stale
+claims and examples. Verify commands safely and preserve unrelated content.
+Moving, deleting or consolidating documents requires a concrete proposal and
+user approval. Route new features and refactors through
+[dawg-plan](../dawg-plan/SKILL.md) before implementation.
 
 ## Verify and keep it current
 
@@ -68,6 +78,10 @@ If the document is already accurate, preserve its bytes and report a verified
 no-op. Avoid timestamps or cosmetic rewrites just to show activity. Repeated runs
 against unchanged evidence should not produce churn. Ask about genuine new
 uncertainty instead of guessing to force completion.
+
+For app maintenance, distinguish checks run and their bounds, findings,
+approved changes, rechecks, omitted work and unresolved gaps. Link replay
+evidence and mention any pending approval. Never claim an unrun check passed.
 
 Use a calling task's verification ledger when one exists; record inspected
 source, changed claims, checks, and remaining questions there. For a standalone
