@@ -146,8 +146,13 @@ reruns verify this step. New ignored plans/evidence remain local during delivery
 [dawg-architecture-maintain](plugins/pdawgy-skills/skills/dawg-architecture-maintain/SKILL.md)
 creates or synchronizes architecture documentation against source. Routine
 synchronization reuses a calling task's context and evidence without recursively
-invoking init or restarting its plan. Proposed feature/refactor work routes to
-dawg-plan. Accurate documents remain byte-identical on a no-op run.
+invoking init or restarting its plan. Accurate documents remain byte-identical.
+Explicit [app maintenance](plugins/pdawgy-skills/skills/dawg-architecture-maintain/references/app-maintenance.md)
+uses existing project tools for bounded local fuzzing, removal of proven dead
+code after specific approval, flaky test diagnosis and repair, and affected
+documentation updates. Named subsets limit the work and inspection leaves
+project files untouched. Confirmed product defects go to dawg-bug-fix.
+Features, fixes and refactors follow dawg-plan, reusing matching task context.
 
 [dawg-mr](plugins/pdawgy-skills/skills/dawg-mr/SKILL.md) is a read-only drafting
 workflow. It pins a committed comparison range, inspects changed behavior and
@@ -189,6 +194,8 @@ flowchart TD
     MR --> Message[Committed-change MR draft in chat]
     Init --> Plan
     Init --> Maintain
+    Maintain -->|Confirmed product defect| Fix
+    Maintain -->|Requested code or test changes| Plan
     Plan --> Coordinator[Coordinator sets up scoped task worktree]
     Coordinator --> Host[Select trusted execution host]
     Host --> CodexPlanner[Codex GPT-6.3 Astra high planner and author TLC]

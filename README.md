@@ -163,8 +163,10 @@ committed changes without requiring the planning review cycle. See Claude Code's
   preserving existing rules and tracked artifacts. Invoke it with `$dawg-init`.
 - **dawg-architecture-maintain** — Synchronize `ARCHITECTURE.md` with implemented
   components and flows during relevant coding tasks, or check it directly.
-  Preserves accurate documents without cosmetic churn. Invoke it with
-  `$dawg-architecture-maintain`.
+  Routine sync leaves accurate files unchanged. Ask `$dawg-architecture-maintain`
+  to “maintain this app” for bounded local fuzzing, removal of proven dead
+  code after approval of the exact changes, flaky test repair and updates to
+  affected docs. “Only check flaky tests” keeps the review read-only.
 
 - **dawg-mr** — Quickly review committed changes and draft an MR/PR message with
   the problem, fix, blast radius, and verified/tested evidence. Labels missing or
@@ -253,7 +255,8 @@ pdawgy-skills/
             │       └── ARCHITECTURE.md
             ├── dawg-architecture-maintain/
             │   ├── SKILL.md
-            │   └── agents/openai.yaml
+            │   ├── agents/openai.yaml
+            │   └── references/app-maintenance.md
             ├── dawg-mr/
             │   ├── SKILL.md
             │   └── agents/openai.yaml
