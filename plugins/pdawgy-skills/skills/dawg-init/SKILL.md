@@ -44,7 +44,10 @@ checkout. Handle unborn baselines and unrelated work through dawg-plan's workflo
 
 Use dawg-plan's host phase routing for this same initialization task. The
 coordinator handles Git preflight, scoped worktree setup, clarifications, worker
-handoffs, readiness and audited delivery. In Codex, assign planning and author
+handoffs, readiness and audited delivery. Check [T3](../dawg-plan/references/t3.md)
+before native providers. In T3 use the Astra author and Opus 5.6/high review alone
+for small work. Add independent Astra/high review for large, uncertain or
+escalated work. In native Codex, assign planning and author
 TLC to `gpt-6.3-astra`/high, independent review to `gpt-6.2-sol`/high only for
 small work and add a separate `gpt-6.3-astra`/high reviewer for large work.
 In Claude Code, use the pinned Opus 5.5/xhigh planner, Fable 5.2/high primary
@@ -54,7 +57,9 @@ and rationale and apply dawg-plan's dispatch, identity and evidence rules.
 After current author and reviewer TLC and semantic approvals establish readiness,
 the authorized implementer makes and verifies guidance changes in the mapped
 project. This is `gpt-6.3-astra`/medium in Codex and the pinned Opus 5.5/xhigh
-worker in Claude Code. Reuse this plan and worker through the remaining sections.
+worker in Claude Code. In T3 use the Astra/medium implementer and require
+both independent medium test passes on the final guidance. Reuse this plan
+and implementer through the remaining sections.
 If a required phase or skill is unavailable, report the blocker and continue
 independent inspection. An initialization request authorizes the requested
 guidance changes. The cleanup below requires separate approval. Preserve the
@@ -96,7 +101,11 @@ Encode these Dawg coding standards in `AGENTS.md`:
   and keep tasks small with enough verification/evidence to prove they work. Require TLA+
   modeling and completed TLC runs by the author and all required reviewers on
   matching inputs. Use coordinator-scheduled siblings in the same worktree.
-  Codex uses `gpt-6.3-astra`/high for planning and author TLC, `gpt-6.2-sol`/high
+  Check T3 before native providers. In T3 require Astra/high planning,
+  Opus 5.6/high review alone for small work and additional Astra/high review
+  for large, uncertain or escalated work. Require authorized Astra/medium
+  implementation and separate Astra and Opus 5.6 medium tests at both sizes.
+  Native Codex uses `gpt-6.3-astra`/high for planning and author TLC, `gpt-6.2-sol`/high
   for independent review and adds a separate `gpt-6.3-astra`/high review only for
   large work. Claude Code uses the pinned Opus 5.5/xhigh planner, Fable 5.2/high
   primary reviewer and a separate Opus 5.5/high reviewer only for large work.

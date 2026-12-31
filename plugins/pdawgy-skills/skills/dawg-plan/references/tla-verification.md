@@ -91,7 +91,10 @@ log alone does not identify the checked model.
 ## Every required reviewer executes independently
 
 Use the [phase routing and identity rules](../SKILL.md#route-phases-through-the-active-host).
-The Codex `gpt-6.3-astra`/high or Claude Code Opus 5.5/xhigh planner executes
+In T3 the `gpt-6.3-astra`/high author and `claude-opus-5-6`/high reviewer
+each run TLC. Small work needs only that reviewer. Large, uncertain or
+escalated work adds a separate `gpt-6.3-astra`/high reviewer and run.
+On native hosts the Codex `gpt-6.3-astra`/high or Claude Code Opus 5.5/xhigh planner executes
 author TLC. Codex review uses `gpt-6.2-sol`/high only for small work and adds a
 distinct `gpt-6.3-astra`/high reviewer for large work. Claude Code review uses
 Fable 5.2/high only for small work and adds a distinct Opus 5.5/high reviewer
@@ -112,7 +115,7 @@ Each must:
 Readiness requires the author's and every required reviewer's completed passing
 checks on identical current inputs, all required semantic approvals and resolved
 material findings. Missing/blocked/unrun required reviewer execution is a blocker.
-The host's second reviewer is not required for small work; label it not required
+Small work omits the second reviewer. Label it not required
 rather than pending/unrun. A model/effort override preventing the selected profile
 must be resolved before that review counts.
 Keep expected negative/witness probes separate from successful required models.

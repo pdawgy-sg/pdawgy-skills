@@ -12,8 +12,8 @@ Delivery checkpoint: <planning-only, or verified pre-delivery snapshot>
 Final commit/push receipt: <report in chat after delivery; no self-referential commit>
 Failure register: [failures.md](failures.md)
 Current phase / green gate: <required checks for this phase; open F IDs>
-Execution host / evidence: <Codex or Claude Code; trusted context, unresolved host blocks>
-Review tier / rationale / required models: <Codex gpt-6.2-sol/high; add separate gpt-6.3-astra/high for large; Claude Code Fable 5.2/high; add separate Opus 5.5/high for large>
+Execution host / evidence: <T3 (direct delegation and current parentThreadId), native Codex or Claude Code; trusted context, unresolved host blocks>
+Review tier / rationale / required models: <Codex gpt-6.2-sol/high; add separate gpt-6.3-astra/high for large; Claude Code Fable 5.2/high; add separate Opus 5.5/high for large; T3 claude-opus-5-6/high only for small, add separate gpt-6.3-astra/high for large, uncertain or escalated work>
 
 ## Project lint and static checks
 
@@ -71,6 +71,28 @@ unresolved. Keep later planned phases and exact expected negative probes distinc
 
 ## Phase identity and review evidence
 
+### T3 only
+
+Record all assignments immediately, including failed or superseded tasks.
+Keep slot ownership across retries, repairs and plan or host changes.
+Use distinct paths for each attempt. Record trusted effective values.
+
+| Slot | Parent / task / child | Requested and effective instance / driver / model / options | Revision / terminal status / evidence |
+| --- | --- | --- | --- |
+| <slot and attempt> | <IDs> | <catalog and child proof> | <inputs and result path> |
+
+- Design and reviews: <gpt-6.3-astra/high author, claude-opus-5-6/high
+  reviewer. Mark independent gpt-6.3-astra/high review not required for
+  small work and require it for large, uncertain or escalated work. Link separate raw TLC
+  runs, input hashes, approvals and findings under tla/runs/ and t3/.>
+- After readiness and authorization: <gpt-6.3-astra/medium implementation
+  and checks. Base and candidate fingerprint including new files, excluding
+  mutable logs. Independent gpt-6.3-astra/medium and claude-opus-5-6/medium
+  tests, each with delta inspection, actual checks, result and matching
+  fingerprint. Renew all three after source changes. Audit before delivery.>
+
+### Native hosts only
+
 - Codex phases when applicable: <gpt-6.3-astra/high planner and author,
   gpt-6.2-sol/high independent reviewer, separate gpt-6.3-astra/high reviewer for
   large work, gpt-6.3-astra/medium implementer if ready and authorized. Record each
@@ -82,15 +104,16 @@ unresolved. Keep later planned phases and exact expected negative probes distinc
   Opus 5.5/high additional review for large; authorized ready implementation by
   Opus 5.5/xhigh; plan-only skips implementer; material gaps re-plan/re-review>
 
+- Primary native reviewer: <Sol or Fable, design-review-sol.md or
+  design-review-fable.md, requested and available effective identity/effort,
+  own current TLC hashes/logs/results and semantic review on final inputs>
+- Additional native reviewer (large only): <Astra or Opus, own current
+  TLC/semantic review and actual identity. Mark not required for small work.>
+
+### All hosts
+
 - Author TLC: <revision/input/tool hashes; exact command; configs; completed
   outcomes/state counts; tla/runs/...; not run until actually executed>
-- Primary host reviewer: <gpt-6.2-sol/high in Codex or Fable 5.2/high in Claude Code;
-  design-review-sol.md or design-review-fable.md, requested and available
-  effective identity/effort, own current TLC hashes/logs/results and semantic
-  review on final inputs>
-- Additional host reviewer (large only): <gpt-6.3-astra/high in Codex or Opus 5.5/high in
-  Claude Code; own current TLC/semantic review and actual identity; for small
-  explicitly mark not required, never fabricate execution>
 - Formal limits/probes: <finite bounds, assumptions, fairness/deadlock choices,
   actual nominal reachability; expected negative traces separate from failures>
 

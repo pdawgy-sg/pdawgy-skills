@@ -21,7 +21,12 @@ rules. Keep this section about writing and checking code, not module inventories
   keep work in small parts, and record enough verification/evidence for each part. Include
   a meaningful TLA+ model/config and completed author plus every required reviewer
   TLC check on identical final inputs. Use coordinator-scheduled phase workers
-  in the same mapped worktree. For Codex, use `gpt-6.3-astra`/high for planning
+  in the same mapped worktree. Check dawg-plan's T3 binding before native providers.
+  In T3 use GPT-6.3 Astra/high planning and Opus 5.6/high review alone
+  for small work. Add independent Astra/high review for large, uncertain or
+  escalated work. At either size require ready, authorized Astra/medium
+  implementation followed by independent Astra and Opus 5.6 medium checks
+  on the same source. For native Codex, use `gpt-6.3-astra`/high for planning
   and author TLC, `gpt-6.2-sol`/high alone for small review, a separate
   `gpt-6.3-astra`/high reviewer in addition for large review, and
   `gpt-6.3-astra`/medium for authorized implementation and verification after

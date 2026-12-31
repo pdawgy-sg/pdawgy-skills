@@ -88,6 +88,10 @@ Identify tested source using revision and file/diff fingerprints. If source or
 generated outputs change after checking, rerun affected checks. Review the final
 source and evidence together before delivery.
 
+In [T3](t3.md), before commit and again before push confirm the implementer
+checks and both independent test passes cover this exact candidate. Source
+changes including hook edits require renewed checks and both new passes.
+
 Before staging, committing or pushing, recheck the actual Git root and current
 branch against the recorded task worktree/branch; stop on a mismatch or detached
 HEAD rather than delivering from the base checkout.

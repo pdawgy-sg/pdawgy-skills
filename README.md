@@ -41,8 +41,8 @@ native plugin manifests.
 
 In OpenBot, invoke a child by its canonical name, for example `$dawg-plan`, or
 use `$dawg` to choose a workflow. Planning, bug fixes and initialization require Git,
-Java/TLC, and the active provider's pinned delegation and model access shown
-below. For Claude Code, also install the separate native plugin using the next
+Java/TLC, and the active host's pinned delegation and model access shown
+below. For native Claude Code, also install the separate native plugin using the next
 section and enable **Use my Claude Code setup** so OpenBot can load that user
 configuration. Verify the session exposes the applicable native agent types
 before starting a phase. They are `pdawgy-skills:dawg-planner`,
@@ -109,6 +109,16 @@ explains `#main` or another branch/tag.
 | --- | --- | --- | --- | --- |
 | Codex | GPT-6.3 Astra / high | GPT-6.2 Sol / high only | GPT-6.2 Sol + separate GPT-6.3 Astra, both high | GPT-6.3 Astra / medium |
 | Claude Code | Opus 5.5 / xhigh | Fable 5.2 / high only | Fable 5.2 + separate Opus 5.5, both high | Opus 5.5 / xhigh |
+| T3 | GPT-6.3 Astra / high | Opus 5.6 / high only | Opus 5.6 + separate GPT-6.3 Astra, both high | GPT-6.3 Astra / medium, then independent GPT-6.3 Astra and Opus 5.6 tests, both medium |
+
+Use the same `dawg-plan` skill in a T3 thread. Direct in-thread delegation
+and a trusted non-null current `parentThreadId` select [T3 dispatch](plugins/pdawgy-skills/skills/dawg-plan/references/t3.md)
+ahead of either underlying provider. An external connector alone is insufficient.
+T3 requires effective model and effort evidence for every assignment. Use
+the large tier for uncertain or escalated work. Each required reviewer must
+approve the same current inputs. Both test workers must independently
+pass the same implementation before delivery. Source repairs renew both tests.
+T3 uses its own capability catalog and requires no Claude plugin agent types.
 
 The coordinator launches distinct sibling workers in the same mapped task
 worktree, handles user clarifications and readiness, and audits Git delivery.
@@ -121,7 +131,7 @@ to the planner and required reviewers before implementation resumes.
 Plans record host, size/risk rationale, worker contexts and model/effort evidence.
 Unknown hosts require clarification. Scope growth and host changes trigger a
 readiness reassessment. Unavailable required execution and known model or effort
-mismatches block the phase. Codex records explicit dispatch and checks effective
+mismatches block the phase. Native Codex records explicit dispatch and checks effective
 identity when trusted runtime metadata is available. Claude Code checks the
 definition pins, runtime metadata and applicable overrides.
 
@@ -207,6 +217,9 @@ pushes are explicit blockers. Main is not implicitly merged or force-pushed.
 Screenshots are saved there and displayed in chat on completion. The models and
 subagent tooling must be available to complete the required reviews.
 
+Run `python scripts/check_phase_targets.py` from the repository root to check
+the native phase tables and both T3 tiers offline. This does not call providers.
+
 ## Structure
 
 ```text
@@ -220,6 +233,7 @@ pdawgy-skills/
 ├── README.md
 ├── packaging/openbot/SKILL.md
 ├── scripts/build_openbot_pack.py
+├── scripts/check_phase_targets.py
 └── plugins/
     └── pdawgy-skills/
         ├── .codex-plugin/
@@ -235,6 +249,7 @@ pdawgy-skills/
             ├── dawg-plan/
             │   ├── SKILL.md
             │   ├── agents/openai.yaml
+            │   ├── references/t3.md
             │   ├── references/git-workflow.md
             │   ├── references/tla-verification.md
             │   ├── references/recovery-loop.md

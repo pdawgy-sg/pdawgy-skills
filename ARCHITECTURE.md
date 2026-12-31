@@ -64,7 +64,7 @@ Changes without runtime impact can use direct inspection.
 Every plan requires a concrete TLA+ model/configuration and author TLC run, followed
 by independent TLC execution and semantic review selected by host and size.
 The coordinator schedules distinct phase workers in one mapped task worktree.
-Codex dispatches a GPT-6.3 Astra/high planner, a GPT-6.2 Sol/high independent
+Native Codex dispatches a GPT-6.3 Astra/high planner, a GPT-6.2 Sol/high independent
 reviewer, an additional distinct GPT-6.3 Astra/high reviewer for large work,
 and an authorized GPT-6.3 Astra/medium implementer/verifier. Each dispatch uses
 `collaboration.spawn_agent` with explicit model and reasoning effort and
@@ -73,9 +73,19 @@ planner, Fable 5.2/high reviewer, an additional distinct Opus 5.5/high reviewer
 for large work, and an authorized Opus 5.5/xhigh implementer/verifier. Native
 definitions hold Claude Code model/effort pins and invocation omits overrides.
 
+[T3 dispatch](plugins/pdawgy-skills/skills/dawg-plan/references/t3.md) takes
+precedence over either provider when direct in-thread delegation and a trusted
+current non-null parentThreadId establish T3. The coordinator resolves provider
+instances from live capabilities and schedules asynchronous shared-worktree
+tasks. It correlates status with child thread evidence, preserves slot ownership
+across retries and checks effective identities and inputs. Small T3 plans
+use Opus 5.6/high review alone. Large, uncertain or escalated work adds
+independent Astra/high review. Both tests apply at either size. Source repairs invalidate implementation
+checks and both independent test receipts.
+
 The coordinator handles worktree setup, user clarifications, readiness and Git
 delivery. Plans record trusted host evidence, size/risk rationale and distinct
-worker contexts with dispatch and model/effort evidence. Codex checks any
+worker contexts with dispatch and model/effort evidence. Native Codex checks any
 available trusted effective metadata and records its limits. Claude Code checks
 effective metadata and applicable overrides. Unknown host and unavailable or
 known mismatched required execution block the applicable phase. Scope growth
@@ -198,6 +208,9 @@ flowchart TD
     Maintain -->|Requested code or test changes| Plan
     Plan --> Coordinator[Coordinator sets up scoped task worktree]
     Coordinator --> Host[Select trusted execution host]
+    Host --> T3Planner[T3 GPT-6.3 Astra high planner and author TLC]
+    T3Planner --> T3Reviews[Opus 5.6 high review plus Astra high if large]
+    T3Reviews --> Ready
     Host --> CodexPlanner[Codex GPT-6.3 Astra high planner and author TLC]
     Host --> ClaudePlanner[Claude Code Opus 5.5 xhigh planner and author TLC]
     CodexPlanner --> CodexReviews[GPT-6.2 Sol high review plus separate GPT-6.3 Astra high if large]
@@ -207,6 +220,10 @@ flowchart TD
     Ready --> Handoff[Reviewed plan for planning-only requests]
     Ready --> CodexImplementer[Authorized GPT-6.3 Astra medium implementation and verification]
     Ready --> ClaudeImplementer[Authorized Opus 5.5 xhigh implementation and verification]
+    Ready --> T3Implementer[T3 authorized GPT-6.3 Astra medium implementation and checks]
+    T3Implementer --> T3Tests[Separate Astra and Opus 5.6 medium tests on same source]
+    T3Tests -->|Repair| T3Implementer
+    T3Tests -->|Both pass| Delivery
     CodexImplementer --> Delivery[Coordinator audits evidence and delivers]
     ClaudeImplementer --> Delivery
     Init --> Guidance[Target-project AGENTS.md and CLAUDE.md]
@@ -217,7 +234,7 @@ flowchart TD
 
 The coordinator and assigned workers execute these workflows with their host's
 file, shell and subagent tools. The plugin supplies instructions and templates
-rather than a separate execution service. Both hosts use distinct worker contexts
+rather than a separate execution service. All three hosts use distinct worker contexts
 for planning and author TLC, independent review, and authorized implementation
 and verification. Skill validation uses an installed skill-creator validator
 with Python/PyYAML. Formal planning
@@ -240,8 +257,8 @@ native package version. It installs the root and six children as sibling skill
 folders under `.agents/skills/` and `.claude/skills/` in the selected workspace.
 One entry in `.openbot/skills-lock.json` manages all seven folders. Revising the
 library updates the calling agent's installed pack, and other agents select the
-new revision explicitly. The agent uses the actual Codex or Claude Code
-provider for delegation. Claude phase dispatch requires the four native types
+new revision explicitly. Outside T3 the agent uses the actual Codex or Claude Code
+provider for delegation. Native Claude phase dispatch requires the four native types
 from the separately installed plugin and the session's effective settings to
 load that plugin. A public Marketplace listing follows approval of a submitted
 version.

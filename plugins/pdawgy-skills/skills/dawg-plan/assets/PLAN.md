@@ -3,11 +3,12 @@
 Status: DRAFT | BLOCKED | READY | IMPLEMENTING | VERIFIED
 Project root: <mapped project path inside task worktree>
 Plan revision: <revision/date; update after material changes>
-Execution host and evidence: <Codex or Claude Code; trusted runtime context, ask if unknown>
+Execution host and evidence: <T3 (direct delegation and current parentThreadId), native Codex or Claude Code; trusted runtime context, ask if unknown>
 Review tier and rationale: <small or large; impact/complexity/risk, not file count>
-Planner and implementer: <Codex gpt-6.3-astra/high planner and gpt-6.3-astra/medium implementer; Claude Code pinned Opus 5.5/xhigh planner and Opus 5.5/xhigh implementer; distinct contexts; dispatch implementer only after ready and authorized>
-Required reviewers: <Codex gpt-6.2-sol/high only for small; add separate gpt-6.3-astra/high for large; Claude Code Fable 5.2/high only for small; add separate Opus 5.5/high for large>
+Planner and implementer: <T3 gpt-6.3-astra/high author and gpt-6.3-astra/medium implementer; Codex gpt-6.3-astra/high planner and gpt-6.3-astra/medium implementer; Claude Code pinned Opus 5.5/xhigh planner and Opus 5.5/xhigh implementer; distinct contexts; dispatch implementer only after ready and authorized>
+Required reviewers: <Codex gpt-6.2-sol/high only for small; add separate gpt-6.3-astra/high for large; Claude Code Fable 5.2/high only for small; add separate Opus 5.5/high for large; T3 claude-opus-5-6/high only for small, add separate gpt-6.3-astra/high for large, uncertain or escalated work>
 Phase identity evidence: <requested model/effort, worker context and dispatch evidence; available effective model/effort evidence, overrides and any metadata limits>
+T3 only: <link permanent child/slot history and exact effective targets in checklist. Require independent gpt-6.3-astra/medium and claude-opus-5-6/medium tests on the same authorized implementation at either size>
 Source repository root: <original checkout>
 Selected target-relative path: <scope inside repository, or .>
 Worktree repository root: <linked task worktree>
@@ -67,9 +68,9 @@ Invariants: <properties that must hold across transitions and how they are check
 
 | Agent | Tool/input identity | Actual command and run evidence | Result / states / scope |
 | --- | --- | --- | --- |
-| Author (Codex gpt-6.3-astra/high or Claude Code Opus 5.5/xhigh planner) | <current hashes/version> | <verifications/tla/runs/...> | <not run or actual> |
+| Author (Codex or T3 gpt-6.3-astra/high or Claude Code Opus 5.5/xhigh planner) | <current hashes/version> | <verifications/tla/runs/...> | <not run or actual> |
 | Primary host reviewer | <same final inputs; requested/effective model+effort> | <own independent run> | <not run or actual> |
-| Additional host reviewer (large only) | <same final inputs; actual identity if required> | <own run or not required for small> | <actual or not required> |
+| Second reviewer (large only) | <same final inputs; actual identity if required> | <own run or not required for small> | <actual or not required> |
 
 Reachability/sensitivity: <evidence nominal paths are reachable; focused negative
 or regression probe when useful; expected violations separate from required runs>.
@@ -111,8 +112,8 @@ prerequisites as blockers for the applicable checks.
 
 | Reviewer | Model / effort | Plan revision reviewed | Findings and disposition | Record |
 | --- | --- | --- | --- | --- |
-| Primary | <Codex gpt-6.2-sol/high or Claude Fable 5.2/high; requested and available effective identity evidence> | <revision> | <pending or actual> | <verifications/design-review-sol.md or design-review-fable.md> |
-| Additional (large only) | <Codex gpt-6.3-astra/high or Claude Opus 5.5/high; requested and available effective identity evidence> | <revision if required> | <actual or not required for small> | <verifications/design-review-astra.md or design-review-opus.md when required> |
+| Primary | <T3 claude-opus-5-6/high, Codex gpt-6.2-sol/high or Claude Fable 5.2/high; requested and available effective identity evidence> | <revision> | <pending or actual> | <verifications/t3/opus-review/... or verifications/design-review-sol.md or design-review-fable.md> |
+| Second (large only) | <T3 gpt-6.3-astra/high, Codex gpt-6.3-astra/high or Claude Opus 5.5/high; requested and available effective identity evidence> | <revision if required> | <actual or not required for small> | <verifications/t3/astra-review/... or verifications/design-review-astra.md or design-review-opus.md when required> |
 
 Readiness: <author and every tier-required reviewer independently completed TLC
 on current inputs; all required semantic reviews approved; findings resolved;
