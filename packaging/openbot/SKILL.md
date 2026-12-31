@@ -19,8 +19,12 @@ Choose the installed skill that matches the request:
 - `dawg-video-property-motion-edit` for producing a property motion reel.
 
 Open the selected skill and follow its instructions. For planning, initialization,
-fixes and refactors, resolve the active provider and the selected phases' pinned
-delegation, Git, Java, and TLC prerequisites. On Claude Code, verify that the
+fixes and refactors, follow dawg-plan's host detection and check Git, Java,
+TLC and pinned delegation prerequisites. Direct in-thread T3 delegation with
+a trusted current non-null parentThreadId takes precedence over the provider.
+For small T3 plans require only Opus 5.6/high review. Add Astra/high for large,
+uncertain or escalated work. Authorized implementation needs both independent
+tests at either size. Only for native Claude Code, verify that the
 session loads the separately installed native `pdawgy-skills` plugin and exposes
 the required `pdawgy-skills:dawg-*` agent types. If a required capability is
 missing, name it and stop the affected phase.

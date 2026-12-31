@@ -6,7 +6,9 @@ description: Use when asked to fix a reported bug or prevent a regression. Trace
 # Dawg Bug Fix
 
 Follow [dawg-plan](../dawg-plan/SKILL.md) once. Pass these instructions to its
-planner, reviewers and implementer with their phase assignments. Keep the
+planner, reviewers, implementer and any required independent test workers.
+In T3, both test workers check the corrected candidate and report findings
+without applying fixes or replaying destructive setup. Keep the
 selected project scope in the mapped task worktree. Create or resume its
 `.dawgy/dwag-plan/FIX_<PLAN_NAME>/PLAN.md` and `verifications/` only after Git
 preflight. For a continuation, verify the bug, scope, branch, worktree and

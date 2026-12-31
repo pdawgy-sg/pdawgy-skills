@@ -7,7 +7,12 @@
 - Use the bundled [dawg-plan](plugins/pdawgy-skills/skills/dawg-plan/SKILL.md)
   workflow for features, fixes and refactors. Resolve material uncertainty,
   show state diagrams, and break work into small parts with reproducible verification.
-  Record active execution host and size/risk rationale. In Codex, plan with
+  Record active execution host and size/risk rationale. Check dawg-plan's T3 binding before native providers.
+  In T3 use GPT-6.3 Astra/high planning and Opus 5.6/high review alone
+  for small work. Add independent Astra/high review for large, uncertain or
+  escalated work. At either size require ready, authorized Astra/medium
+  implementation followed by independent Astra and Opus 5.6 medium checks
+  on the same source. In native Codex, plan with
   `gpt-6.3-astra`/high, review small work with `gpt-6.2-sol`/high only, and
   add a separate `gpt-6.3-astra`/high reviewer for large work. Use
   `gpt-6.3-astra`/medium for authorized implementation and verification after

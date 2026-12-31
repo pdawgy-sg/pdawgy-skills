@@ -1,6 +1,6 @@
 ---
 name: dawg-plan
-description: Plan features, fixes and refactors in Git worktrees with TLA+ checks, state diagrams and host-aware independent review (Sol/Astra in Codex, Fable/Opus in Claude Code; one reviewer for small work, two for large work). Discover existing project lint and, during authorized implementation, repair and reverify required checks before Conventional Commit and push. Use when planning a feature, fix or refactor or explicitly asked to use dawg-plan.
+description: Plan features, fixes and refactors in Git worktrees with TLA+ checks, state diagrams and independent review in Codex, Claude Code or T3. Discover existing project lint and, during authorized implementation, repair and reverify required checks before Conventional Commit and push. Use when planning a feature, fix or refactor or explicitly asked to use dawg-plan.
 ---
 
 # Dawg Plan
@@ -22,11 +22,20 @@ that mapped project for subsequent work. Do not implement in the source checkout
 ## Route phases through the active host
 
 Identify the host from trusted session context and the active delegation API.
-If the host remains unknown, ask before dispatch. The calling agent coordinates
-all phases, including Git preflight, worktree mapping, user clarifications,
-readiness and audited Git delivery. It launches distinct sibling workers in the
+Check for T3 **before** selecting a native provider. When direct in-thread
+`mcp__t3_code_direct` delegation and a trusted non-null current
+`orchestrator_capabilities().parentThreadId` establish T3, follow the
+[T3 dispatch contract](references/t3.md) even under a Codex or Claude parent.
+If an established T3 session lacks a required direct tool or loses parent
+evidence, block the affected phase. A connector alone or a null parent cannot
+establish T3. Outside T3 use the trusted native host. Clarify unknown or conflicting context before dispatch.
+
+The calling agent coordinates Git preflight, worktree mapping, user
+clarifications, readiness and audited Git delivery. It launches distinct sibling workers in the
 same mapped task worktree. Each worker follows its assigned phase and returns to
 the coordinator without recursively routing the workflow or spawning workers.
+
+### Native hosts only
 
 | Phase | Codex model | Effort |
 | --- | --- | --- |
@@ -55,22 +64,31 @@ and applicable overrides. Record provider-specific equivalent IDs only with
 evidence they resolve to the exact pinned model version for that role. See the
 [subagent model/effort rules](https://code.claude.com/docs/en/sub-agents).
 
+### All hosts
+
 For each handoff, supply the complete user requirements, confirmed decisions,
 applicable instructions, role, worktree root and mapped project, source scope,
 constraints, current plan/revision and evidence paths. Record the distinct worker
-context, requested identity/effort and supporting dispatch evidence. In Codex,
+context, requested identity/effort and supporting dispatch evidence. In native Codex,
 check effective identity/effort against any available trusted runtime metadata.
-If no separate effective values are exposed, record the successful explicit
-dispatch and the metadata limit without claiming independent confirmation.
+Only in native Codex, if separate effective values are unavailable, record
+the successful explicit dispatch and the metadata limit without claiming independent confirmation.
 A forced fallback, known model/effort mismatch, missing required definition or
-unavailable required execution blocks the affected phase. Keep inherited
-permissions and use the shared worktree without extra isolation, provider bridges
-or user-global setting changes.
+unavailable required execution blocks the affected phase. Keep the shared worktree and
+inherited permission limits. For T3 Claude workers apply the
+[launch checks](references/t3.md#check-claude-launch-permissions) before
+dispatch. Use only the selected host's dispatch
+path, including direct cross-provider delegation in T3. Do not add provider
+bridges, extra isolation or user-global settings.
+
+Record each context's assigned slot as soon as identified. Preserve this history
+through failures, growth, repairs and invalidation. Never reassign a context to
+a different slot, even after its receipts expire.
 
 The planner authors the plan and checklist, runs author TLC and returns artifacts,
 questions and findings. The coordinator relays material questions to the user and
 returns answers to the planner. After the author checks pass, the coordinator
-dispatches the size-required independent reviews, each with its own TLC run.
+dispatches the host- and size-required independent reviews, each with its own TLC run.
 The planner's author run does not count as a review. A coordinator run cannot
 substitute for the planner's author run or a reviewer's run.
 
@@ -223,13 +241,17 @@ rationale and required model/effort set in `PLAN.md`.
 | --- | --- | --- |
 | Codex | `gpt-6.2-sol` / high only | `gpt-6.2-sol` + independent `gpt-6.3-astra`, both high |
 | Claude Code | Fable 5.2 / high only | Fable 5.2 + independent Opus 5.5, both high |
+| T3 | Opus 5.6 / high only | Opus 5.6 + independent GPT-6.3 Astra, both high |
 
-Use only the host's primary reviewer for small work. Add its second reviewer for
-large work, concurrently when supported. An explicit user reviewer choice
-supersedes these defaults when the required execution is available. Reassess
-scope/risk growth: revoke readiness and add Astra in Codex or Opus in Claude Code
+Use only the primary reviewer for small work and add the
+second reviewer for large work, concurrently when supported. An explicit user
+reviewer choice supersedes native defaults when the required execution is
+available. T3 requires both independent verification passes after authorized
+implementation at either size. Revoke readiness on scope or risk growth.
+On escalation add Astra in T3 or Codex, or Opus in Claude Code,
 before proceeding. Do not silently drop a required reviewer or downgrade merely
-to avoid review. A host change also revokes readiness. Repeat planning, author
+to avoid review. Changing the coordinating host also revokes
+readiness. Dispatching different child providers within T3 keeps the same host. Repeat planning, author
 TLC and the required reviews using the new profile. Previous-provider receipts cannot satisfy it.
 
 After the planner returns the concrete plan, checklist, TLA+ inputs and passing
@@ -249,7 +271,8 @@ Keep project source unchanged and preserve separate reviewer evidence. Do not tr
 another agent's log or a shared runner summary as independent execution/review.
 
 Wait for every required review. Save model/effort, reviewed revision and findings
-in host-specific records: Codex uses `verifications/design-review-sol.md` and,
+in host-specific records. T3 uses separate paths per slot and attempt as
+specified in [T3 dispatch](references/t3.md). Native Codex uses `verifications/design-review-sol.md` and,
 for large work, `design-review-astra.md`; Claude Code uses `design-review-fable.md`
 and, for large work, `design-review-opus.md`, all under `verifications/`. For small
 work mark the additional host reviewer not required, not missing/pending, and do
@@ -272,8 +295,8 @@ run, every tier-required reviewer's current run and semantic approval, and no
 unresolved material findings.
 
 Unavailable required models/effort/delegation/TLC execution block readiness;
-record the exact dependency and tell the user. Missing the optional second
-reviewer does not block small work. Do not silently switch host profiles,
+record the exact dependency and tell the user. Small work requires only the primary
+reviewer. Do not silently switch host profiles,
 substitute models or invent reviews. Continue independent
 drafting/investigation while a genuine required dependency remains blocked.
 
@@ -284,8 +307,10 @@ authorized implementation, proceed after the plan is ready without requesting
 redundant approval. Otherwise deliver the reviewed plan and checklist.
 The coordinator dispatches the host's pinned implementation worker with
 the ready plan, mapped worktree, source scope, authorization and evidence paths.
-That worker implements, verifies and repairs within scope, then returns the
-current evidence and source changes for the coordinator to audit and deliver. A
+That worker implements, checks and repairs within scope, then returns the
+current evidence and source changes to the coordinator. In T3, require
+independent Astra and Opus test passes on that same source before claiming
+verification or proceeding to delivery. A
 material design gap pauses implementation. The coordinator returns the gap to
 the host's pinned planner, revokes readiness and obtains fresh author TLC and
 required independent TLC runs and semantic approvals before resuming
@@ -336,7 +361,8 @@ unchanged failing command. Resume the loop when the dependency is resolved.
 ## Commit and push verified implementation
 
 After the authorized implementer returns current verification evidence and source
-changes, the coordinator follows [the Git workflow](references/git-workflow.md).
+changes and all required independent verification passes are current,
+the coordinator follows [the Git workflow](references/git-workflow.md).
 Before commit and again before push, audit current required checks, including
 lint/static results or the documented reason none apply. Inspect the entire
 index and proposed commit. Create a task-only Conventional Commit,

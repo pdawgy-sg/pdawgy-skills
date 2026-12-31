@@ -47,6 +47,9 @@ ordinary in-scope repairs. Return a material design gap to the coordinator, who 
 and routes it through the planner and required independent reviewers. Material
 formal or requirement changes require renewed author and reviewer evidence
 under the TLA+ workflow.
+In [T3](t3.md), test workers report failures to the coordinator for repair
+by the implementer. Any source repair requires renewed implementation evidence
+and both independent test passes. Retain child assignments across attempts.
 Verification log updates alone do not change the tested implementation.
 
 Do not endlessly rerun an unchanged failing command without diagnosis or changed
@@ -84,7 +87,7 @@ Green is phase-specific:
   future implementation tests remain planned, not falsely executed.
 - Implementation completion: all required implementation/artifact checks are PASS
   on current inputs and no implementation failure/blocker remains unresolved.
-- Commit/push/delivery: the coordinator audits the worker's evidence and applies
+- Commit/push/delivery: the coordinator audits all required workers' evidence and applies
   the scoped Git gates, hook and required CI/remote confirmations. Record and
   work through failures while preserving the existing commit/worktree; no force, bypass, or false delivery claim.
 
